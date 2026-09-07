@@ -3,6 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import crypto from "node:crypto";
 import { buildArticleChatGuideContent } from "./utils/article-chat-guide-utils.mjs";
+import { redactFamilyAgesDeep } from "./utils/privacy.mjs";
 
 const postsDir = path.resolve(process.cwd(), "content/posts");
 const aiSummariesFile = path.resolve(process.cwd(), "data/ai-summaries.json");
@@ -173,14 +174,14 @@ fs.mkdirSync(path.dirname(outputFile), { recursive: true });
 fs.writeFileSync(
   outputFile,
   JSON.stringify(
-    {
+    redactFamilyAgesDeep({
       meta: {
         generatedAt: new Date().toISOString(),
         totalArticles: Object.keys(guideEntries).length,
         version: 3,
       },
       articles: guideEntries,
-    },
+    }),
     null,
     2,
   ),

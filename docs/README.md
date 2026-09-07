@@ -21,6 +21,8 @@
 | [./codebase-quality-pass-2026-03.md](./codebase-quality-pass-2026-03.md) | 代码库工程化优化与模块边界收敛记录 | ✅ 已完成 |
 | [./framework-dependency-upgrade-2026-04.md](./framework-dependency-upgrade-2026-04.md) | Vinext 与框架依赖升级记录 | ✅ 已完成 |
 | [./open-source-roadmap.md](./open-source-roadmap.md) | 开源博客框架改造规划（完整 code review + 路线图） | 🧪 新增 |
+| [./code-review-2026-09.md](./code-review-2026-09.md) | 2026-09 博客体系 Code Review（P0/P1/P2 + 过期数据清单） | 🧪 新增 |
+| [./about-profile-v5.md](./about-profile-v5.md) | About 页 AI 画像 v5：AI 叙述者提示词、本机 CLI 生成通道、新字段 | ✅ 活跃 |
 
 ### 开发指南
 

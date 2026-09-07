@@ -67,3 +67,6 @@ wrangler.jsonc
 
 # local secrets
 .dev.vars
+
+# UI 验收截图
+.ui-acceptance/

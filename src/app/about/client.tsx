@@ -9,10 +9,14 @@ import type {
 import { AboutModelClient } from "@/components/about/about-model-client";
 import { AboutHero } from "@/components/about/about-hero";
 import { AboutTags } from "@/components/about/about-tags";
+import { AboutAiNote } from "@/components/about/about-ai-note";
 import { AboutStyles } from "@/components/about/about-styles";
 import { AboutIdentity } from "@/components/about/about-identity";
+import { AboutTimeline } from "@/components/about/about-timeline";
+import { AboutPerspectives } from "@/components/about/about-perspectives";
 import { AboutStrengths } from "@/components/about/about-strengths";
 import { AboutProofs } from "@/components/about/about-proofs";
+import { AboutStarters } from "@/components/about/about-starters";
 import { AboutDisclaimer } from "@/components/about/about-disclaimer";
 
 interface SerializedReport {
@@ -37,6 +41,14 @@ export function AboutPageClient({ manifest, reports, postCovers }: AboutPageClie
     return map;
   }, [reports]);
 
+  const modelIconMap = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const model of manifest.models) {
+      map.set(model.id, model.icon);
+    }
+    return map;
+  }, [manifest.models]);
+
   return (
     <AboutModelClient
       defaultModelId={manifest.defaultModel}
@@ -50,6 +62,7 @@ export function AboutPageClient({ manifest, reports, postCovers }: AboutPageClie
         if (!activeReport) return null;
 
         const { meta, report } = activeReport;
+        const icon = modelIconMap.get(activeReport.modelId) ?? "";
 
         return (
           <div className="mt-6 space-y-6">
@@ -64,9 +77,21 @@ export function AboutPageClient({ manifest, reports, postCovers }: AboutPageClie
               <AboutTags tags={report.tags} />
             )}
 
+            {report.aiNote ? (
+              <AboutAiNote note={report.aiNote} meta={meta} icon={icon} />
+            ) : null}
+
             <AboutStyles styles={report.styles} />
 
             <AboutIdentity identities={report.identities} />
+
+            {report.timeline && report.timeline.length > 0 && (
+              <AboutTimeline items={report.timeline} />
+            )}
+
+            {report.perspectives && report.perspectives.length > 0 && (
+              <AboutPerspectives items={report.perspectives} />
+            )}
 
             <AboutStrengths strengths={report.strengths} />
 
@@ -76,6 +101,10 @@ export function AboutPageClient({ manifest, reports, postCovers }: AboutPageClie
               projects={report.proofs.projects}
               postCovers={postCovers}
             />
+
+            {report.conversationStarters && report.conversationStarters.length > 0 && (
+              <AboutStarters starters={report.conversationStarters} />
+            )}
 
             <AboutDisclaimer disclaimer={report.disclaimer} meta={meta} />
           </div>

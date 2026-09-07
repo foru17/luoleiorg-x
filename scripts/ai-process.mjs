@@ -19,6 +19,7 @@
 import fs from "fs/promises";
 import path from "path";
 import crypto from "crypto";
+import { redactFamilyAgesDeep } from "./utils/privacy.mjs";
 import {
   buildArticleChatGuideContent,
   normalizeGuideOpeningLine,
@@ -103,7 +104,7 @@ function getConfig() {
       "   AI_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1",
     );
     console.error("   AI_API_KEY=your_api_key_here");
-    console.error("   AI_MODEL=qwen-plus");
+    console.error("   AI_MODEL=gpt-5.5");
     process.exit(1);
   }
 
@@ -246,7 +247,7 @@ function createCacheManager(cacheFile) {
         const cachePath = path.join(DATA_DIR, cacheFile);
         await fs.writeFile(
           cachePath,
-          JSON.stringify(cache, null, 2),
+          JSON.stringify(redactFamilyAgesDeep(cache), null, 2),
           "utf-8",
         );
       });

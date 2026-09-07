@@ -14,6 +14,7 @@ import path from "path";
 import { createHash } from "crypto";
 import matter from "gray-matter";
 import { loadEnv } from "./utils/load-env.mjs";
+import { redactFamilyAgesDeep } from "./utils/privacy.mjs";
 
 const SCRIPT_DIR = import.meta.dirname;
 const ROOT_DIR = path.join(SCRIPT_DIR, "..");
@@ -168,7 +169,9 @@ async function readJson(filePath, fallback) {
 
 async function writeJson(filePath, data) {
   await fs.mkdir(path.dirname(filePath), { recursive: true });
-  await fs.writeFile(filePath, JSON.stringify(data, null, 2), "utf-8");
+  // 写盘前统一脱敏：家庭成员年龄不进入任何喂给 AI 的派生数据
+  const redacted = redactFamilyAgesDeep(data);
+  await fs.writeFile(filePath, JSON.stringify(redacted, null, 2), "utf-8");
 }
 
 // ─── 博客数据 ────────────────────────────────────────────────

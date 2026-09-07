@@ -10,6 +10,7 @@
 
 import fs from "fs/promises";
 import path from "path";
+import { redactFamilyAgesDeep } from "./utils/privacy.mjs";
 
 const SCRIPT_DIR = import.meta.dirname;
 const ROOT_DIR = path.join(SCRIPT_DIR, "..");
@@ -314,7 +315,8 @@ async function main() {
   };
 
   await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
-  await fs.writeFile(OUTPUT_PATH, JSON.stringify(cache, null, 2), "utf-8");
+  // 推文原文里的家庭成员年龄在入缓存前就脱敏，下游（作者上下文 / AI 分身）拿不到
+  await fs.writeFile(OUTPUT_PATH, JSON.stringify(redactFamilyAgesDeep(cache), null, 2), "utf-8");
   console.log(`✅ 已写入: ${OUTPUT_PATH}`);
   console.log(`📊 推文数量: ${finalTweets.length}（API 请求: ${totalRequests}）`);
 }

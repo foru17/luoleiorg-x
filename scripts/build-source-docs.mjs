@@ -18,6 +18,7 @@
 
 import fs from "fs";
 import path from "path";
+import { redactFamilyAgesDeep } from "./utils/privacy.mjs";
 
 const SCRIPT_DIR = import.meta.dirname;
 const DATA_DIR = path.join(SCRIPT_DIR, "../data");
@@ -30,7 +31,7 @@ function readJson(filePath) {
 }
 
 function writeJsonl(filePath, records) {
-  const lines = records.map((r) => JSON.stringify(r));
+  const lines = records.map((r) => JSON.stringify(redactFamilyAgesDeep(r)));
   fs.writeFileSync(filePath, lines.join("\n") + "\n", "utf-8");
   console.log(`  💾 ${path.basename(filePath)}: ${records.length} 条记录`);
 }

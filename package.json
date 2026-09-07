@@ -5,11 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "pnpm search:index && node scripts/dev-port.mjs",
-    "build": "pnpm search:index && vinext build",
+    "build": "pnpm search:index && pnpm privacy:check && vinext build",
     "start": "vinext start",
     "dev:vinext": "pnpm search:index && node scripts/dev-port.mjs",
     "dev:vinext:raw": "pnpm search:index && vinext dev",
-    "build:vinext": "pnpm search:index && vinext build",
+    "build:vinext": "pnpm search:index && pnpm privacy:check && vinext build",
     "deploy:vinext": "pnpm exec vinext deploy",
     "deploy:vinext:dry": "pnpm exec vinext deploy --dry-run",
     "deploy:vinext:preview": "pnpm exec vinext deploy --preview",
@@ -40,7 +40,9 @@
     "facts:gemini": "node scripts/build-structured-facts-gemini.mjs",
     "facts:gemini:force": "node scripts/build-structured-facts-gemini.mjs --force",
     "facts:gemini:dry": "node scripts/build-structured-facts-gemini.mjs --dry-run",
-    "pre-publish": "node scripts/pre-publish.mjs"
+    "pre-publish": "node scripts/pre-publish.mjs",
+    "privacy:scrub": "node scripts/scrub-privacy.mjs",
+    "privacy:check": "node scripts/scrub-privacy.mjs --check"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^2.0.42",

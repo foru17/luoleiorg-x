@@ -1,0 +1,288 @@
+{
+  "meta": {
+    "lastUpdated": "2026-09-07T04:29:47.923Z",
+    "model": "claude-fable-5.1",
+    "modelName": "Claude Fable 5.1",
+    "provider": "Anthropic",
+    "modelVersion": "claude-fable-5-1",
+    "transport": "cli:claude",
+    "generatedBy": "ai",
+    "sources": [
+      "posts",
+      "tweets",
+      "github"
+    ],
+    "contextHash": "11eb03c8320ad8f5",
+    "promptVersion": "v5-ai-narrator",
+    "disclosurePolicyVersion": "public-facts-v1"
+  },
+  "report": {
+    "hero": {
+      "title": "AI 视角下的罗磊",
+      "summary": "白天在深圳远程写 AI Agent，晚上把家里 IPTV 组播转成单播、给猫换床垫，周末跑一场全马或者飞去大理，然后统统写下来发出去——顺手还能薅一张新的手机卡。",
+      "intro": "他从 2011 年开始写博客，早年是大学生骑川藏线、跑马拉松、拍旅行短片；中间十年是北京上海深圳的前端工程师，边上班边做「左罗TV」评测和攻略；2024 年起脱离大厂做独立开发，Raycast 插件、家庭网络面板、浏览器扩展一个接一个开源。最近两年他的主阵地明显从长文博客挪到了 X：一年 800 多条动态，做项目当天就晒进度，Star 涨了就发一条，手机里又多一张奇怪的卡也要发一条，还每周在深圳组织线下的「疯狂星期四」Vibe Coding 聚会。"
+    },
+    "tags": [
+      "深圳",
+      "手机里奇怪的卡",
+      "IPTV 组播转单播",
+      "全马 10+ 场",
+      "两猫一柴",
+      "Vibe Coding",
+      "Raycast 插件",
+      "Unsplash 摄影",
+      "云账单党",
+      "疯狂星期四线下"
+    ],
+    "aiNote": {
+      "title": "读完 342 篇文章和 802 条推文之后",
+      "content": "我是 Claude，读完他十五年的东西，最意外的是：一个技术博主写得最多的分类居然不是 tech，而是 travel 和摄影加起来远超代码类。他 2013 年就在评测深圳联通 10M 宽带，2024 年还在做同样的事，只是换成了三大运营商套餐拉表对比——这种十年如一日的「把折腾写成攻略」，比任何一篇 AI 文章都更能说明他是谁。如果只推荐一样东西，我会选《Neko Master: 从 0 到 1K+ Star 的 Vibe Coding》，因为它同时包含了他做产品、用 AI、写教程这三件事的全部习惯。"
+    },
+    "identities": [
+      {
+        "name": "把 AI 当工具链用，边做边开源",
+        "description": "2024 年起他用 AI 优先的方式做独立开发：家庭网络流量面板 Neko Master、Clash Master、X 反垃圾扩展 MXGA、几个 Raycast 插件，每个项目都有一篇复盘文章或一串进度推文，最近还把自己的公开内容喂给多个模型做成「AI 分身」。",
+        "evidence": "《Neko Master: 从 0 到 1K+ Star 的 Vibe Coding》《2026 年，我把自己做成了一个 AI》《Raycast Sink》《Raycast Karakeep》几篇文章，加上 2026 年 2 月起大量关于 Clash Master、MXGA、Codex 与 Claude Code 额度的推文。",
+        "link": "https://luolei.org/neko-master-vibe-coding"
+      },
+      {
+        "name": "手机卡、宽带、银行卡：跨境生活的实测手册",
+        "description": "从 2013 年评测深圳联通宽带开始，他一直在写运营商和跨境服务：香港上台、CUniq 英国卡、美国手机号、香港银行开户、IPTV 组播转单播、随身 WiFi。X 上「手机里奇怪的卡又多了一张」几乎成了固定栏目。",
+        "evidence": "《香港上台攻略》《CUniq UK》《如何拥有真实的美国手机号》《2024 年我用的手机和宽带套餐》《广东电信 IPTV 组播转单播极限测试》，以及 CUniq 月神卡、giffgaff 关门、联通最短命套餐等高互动推文。",
+        "link": "https://luolei.org/cellphone-plans-2024"
+      },
+      {
+        "name": "跑步和旅行，都写成攻略",
+        "description": "完成 10 多场全马，从 2014 年北马、上马写到 2024 年长沙、2025 年京都；旅行则从 2012 年骑行川藏线、美西两次自驾、菲律宾潜水，到 2024 年东京晨跑和香港麦理浩径，交通怎么走、机票多少钱都交代清楚。",
+        "evidence": "《长沙马拉松:回到 5 小时内》《京都马拉松: 第一次去日本跑马》《西藏 | 骑行川藏四千里》《美国 | 美西8000里》《香港徒步:麦理浩径第二段》，以及 2026 年报名南京马拉松、第 8 次抽东京马拉松的推文。",
+        "link": "https://luolei.org/kyoto-marathon-2025"
+      },
+      {
+        "name": "相机、显示器、装机：买什么都要拉表",
+        "description": "从理光 GR、A7S2 到雅西卡 Y35 众筹相机，从 BenQ 程序员显示器到 3200 元预算的 MATX 小主机，他买东西前后都写开箱和对比，摄影作品还放在 Unsplash 上拿到 1500 万+ 浏览。",
+        "evidence": "《我最喜欢的一台相机，今天被车压碎了》《雅西卡 YASHICA Y35》《2024 桌面升级: BenQ RD280U》《我的新电脑: 2025 年 MATX 小主机》《2023 Mac mini 外挂硬盘升级方案》，以及横岗眼镜城比价的推文。",
+        "link": "https://luolei.org/pc-2025"
+      },
+      {
+        "name": "家庭网络与居住：从装修弱电写到 NAS 公网",
+        "description": "东莞松山湖的房子装修时他把万兆光纤、弱电方案写成系列；之后是绿联 NAS、群晖监控、MikroTik 路由、IPTV 改造，X 上还常晒家里网络拓扑图。",
+        "evidence": "《装修笔记: 从 0 到 1 打造家庭弱电方案》《装修脑壳痛: 家庭万兆光纤网络、智能家居》《不想折腾：绿联 DX4600》，以及 2025 年 NAS 公网访问、2026 年「给家里网络拓扑又做了升级」的推文。",
+        "link": "https://luolei.org/home-network-1"
+      }
+    ],
+    "timeline": [
+      {
+        "period": "2011–2013",
+        "title": "大学生骑车去西藏，顺便学会了写博客",
+        "note": "博客从「Hello world」和设计简历起步，2012 年自组山地车骑川藏线 2200 公里、写了三篇「骑行去西藏」和一部短片，也在这时候开始跑马拉松训练、评测深圳联通宽带、写正则和 Git 教程——技术和生活从第一天起就是混着写的。"
+      },
+      {
+        "period": "2013–2018",
+        "title": "北京上海写前端，假期拍旅行短片",
+        "note": "猎豹、小蚁、阅文一路做前端，博客里是 HTTP/2、Node.js、Alfred 工具；同时跑了北马上马广马，去了日本韩国台湾菲律宾美国，用 A7S2 拍「遇见」系列旅行视频，2016 年「左罗TV」第一集上线。2015、2016 两年各 46 篇，是他写得最勤的时候。"
+      },
+      {
+        "period": "2018–2020",
+        "title": "辞职创业，把跨境攻略做成品牌",
+        "note": "「编程五年:我辞职了」之后创立 ZUOLUOTV，YouTube、B 站、公众号同时开；这段写得最多的是香港银行开户、香港上台、美国手机号、多卡宝这类攻略，还有纽约跨年、薄荷岛潜水，2020 年开始记录东莞新家装修和万兆网络。"
+      },
+      {
+        "period": "2021–2023",
+        "title": "回大厂，博客几乎停更",
+        "note": "回到阅文深圳做高级前端，博客三年加起来只有十几篇；2023 年一篇《好久不见: 我消失的 900 天》算是重新露面，同年重启马拉松（珠海），也开始写用 ChatGPT 辅助开发和个人网络安全策略。他也写了生活里不容易的时刻。"
+      },
+      {
+        "period": "2024 至今",
+        "title": "独立开发、Vibe Coding，主阵地搬到 X",
+        "note": "2024 年离开阅文做独立开发，先是 Raycast 插件、IPTV 组播测试、长沙马拉松；2025 年开通 X 后一年发了 800 多条；2026 年 Neko Master、Clash Master、MXGA 接连开源，博客迁到 Vinext 并做了 AI 分身，线下每周组织深圳「疯狂星期四」，2026 年 4 月起全职远程做 AI Agent 系统。"
+      }
+    ],
+    "perspectives": [
+      {
+        "audience": "如果你是同行工程师",
+        "note": "直接看《Neko Master》复盘和 Raycast Sink、Karakeep 两篇——他会把「怎么用 AI 几小时做出可用产品、怎么设计 ClickHouse 存储、怎么发布」写得能照着做。X 上关于 Claude Code、Codex、Kimi 额度和踩坑的推文，比很多评测更接地气。"
+      },
+      {
+        "audience": "如果你想找他合作",
+        "note": "公开履历写得很清楚：Shopify 应用上过官方商店，Cloudflare Workers、React Native、FastAPI 都交付过产品，2026 年起全职远程做 AI Agent。看他的开源仓库和 MXGA 迭代记录，就能判断他做事的节奏；邮件和微信都在简介里。"
+      },
+      {
+        "audience": "如果你只是路过的读者",
+        "note": "从旅行和跑步那一栏进去更轻松：京都马拉松带着感冒完赛、东京晨跑镰仓、美西自驾两次，还有理光 GR 被车碾碎那篇。X 上「花费巨资」开头的推文基本都是他在自嘲买了几十块的小东西。"
+      },
+      {
+        "audience": "如果你在考虑同款折腾",
+        "note": "想办香港卡、开境外账户、改家里 IPTV、装 NAS、组 3000 块的小主机，他大概率已经写过并且更新过版本。注意看日期——运营商套餐这类东西他会在 X 上补充「这个套餐昨天下架了」。"
+      }
+    ],
+    "strengths": [
+      {
+        "title": "做完一定写下来",
+        "points": [
+          "项目上线当天就有进度推文，几周后有完整复盘文章",
+          "攻略里写交通、价格、坑在哪，比如去麦理浩径「优先打车」",
+          "装机、显示器、眼镜都附预算和替代方案"
+        ]
+      },
+      {
+        "title": "用真实环境测，不看参数表",
+        "points": [
+          "IPTV 组播用 udpxy 和 msd 分别跑到极限再下结论",
+          "在珠峰测网速、在东莞家里测运营商公网 IP 限速",
+          "眼镜先去横岗看款式，再回来查原版价格对比"
+        ]
+      },
+      {
+        "title": "跨平台开工，不挑地方",
+        "points": [
+          "博客、YouTube、B 站、X、抖音直播都试过",
+          "在大理、图书馆、健身房楼下咖啡店都能 Vibe Coding",
+          "每周在深圳线下组织聚会，把线上的人拉到线下"
+        ]
+      }
+    ],
+    "styles": [
+      {
+        "trait": "进度条体质",
+        "description": "Clash Master 上线不到 24 小时发一条「400+ Star」，Neko Master 破千再发一条，MXGA 每个版本更新都要报一遍处理了多少垃圾账号。"
+      },
+      {
+        "trait": "「花费巨资」开场白",
+        "description": "给猫升级床上用品、买两美元的格鲁吉亚手机卡、换一根花洒软管，推文都以「花费巨资」开头，看多了你就知道后面一定是个几十块的东西。"
+      },
+      {
+        "trait": "卡片收藏家",
+        "description": "「手机里奇怪的卡又多了一张」在 2026 年夏天出现了好几次，giffgaff 一关门他就宣布「脱英润格鲁吉亚」，联通新套餐上架当天打 10010 转好。"
+      },
+      {
+        "trait": "对比党",
+        "description": "三大运营商套餐要拉表，Intel 换 AMD 要算预算，五个春晚直播源要并排对比画质，五个 AI 模型要一起读他的文章看谁写得准。"
+      },
+      {
+        "trait": "自称萌新",
+        "description": "「大家好，本人数码萌新」「本人 SIM 卡萌新」「本人外卖萌新」——这些开头后面通常跟着一个相当专业的问题或者一张相当离谱的截图。"
+      }
+    ],
+    "conversationStarters": [
+      "问他 IPTV 组播怎么转单播、udpxy 和 msd 哪个更能扛，他大概能讲一小时。",
+      "聊 Vibe Coding 的额度经济学：Claude Code、Codex、Kimi 他都在用，哪家这周又背刺了他最清楚。",
+      "问他现在手机里有几张卡、哪张是主力，以及为什么 CUniq 月神卡是「Bug 级存在」。",
+      "聊马拉松抽签：东京马拉松他报了 8 次，南京没中签补了个什么，京都带感冒怎么完赛。",
+      "问他 3000 块预算装白色 MATX 小主机怎么选，或者为什么显示器要买 3:2 的。",
+      "聊他家两只猫和那只柴犬——猫刚升级了床上用品，狗的伸缩绳买了第二根。"
+    ],
+    "proofs": {
+      "posts": [
+        {
+          "title": "Neko Master: 从 0 到 1K+ Star 的 Vibe Coding 实践",
+          "url": "https://luolei.org/neko-master-vibe-coding",
+          "reason": "他做开源产品的完整流程都在这一篇里：需求来自自家网络，用 AI 几小时出原型，然后一路迭代到上千 Star。",
+          "date": "2026-03-01"
+        },
+        {
+          "title": "广东电信 IPTV 组播转单播极限测试",
+          "url": "https://luolei.org/chinanet-iptv",
+          "reason": "典型的他：为了在家看电视方便，把 OpenWrt 上两个方案跑到 CPU 打满，再把数据摆出来。",
+          "date": "2024-12-27"
+        },
+        {
+          "title": "京都马拉松: 第一次去日本跑马",
+          "url": "https://luolei.org/kyoto-marathon-2025",
+          "reason": "感冒没好也去了，目标改成完赛，顺手把 Haruka 特快怎么买写进去——跑步和攻略在他这儿是一回事。",
+          "date": "2025-2-28"
+        },
+        {
+          "title": "西藏 | 骑行川藏四千里:2012年的青春影像",
+          "url": "https://luolei.org/tibet-road-2012",
+          "reason": "他所有折腾的起点：大学时期自组山地车骑 2200 公里，六年后翻出 500D 的照片重新整理。",
+          "date": "2018-10-31"
+        },
+        {
+          "title": "香港上台攻略:大陆居民持护照、港澳通行证办理香港手机卡套餐",
+          "url": "https://luolei.org/cuniq-hk-shared-plan-for-chinese-mainland-citizens",
+          "reason": "「手机里奇怪的卡」这条线的早期代表作，资费、门店、坑都列全，至今还在 X 上更新后续。",
+          "date": "2019-02-25"
+        },
+        {
+          "title": "装修笔记: 从 0 到 1 打造家庭弱电方案（上篇）",
+          "url": "https://luolei.org/home-network-1",
+          "reason": "自家装修被他写成了网络教程，从预算原则到布线维度，后来的 NAS 和 IPTV 折腾都建在这上面。",
+          "date": "2022-10-07"
+        },
+        {
+          "title": "我最喜欢的一台相机,今天被车压碎了 | RICOH GR | VLOG54",
+          "url": "https://luolei.org/my-ricoh-gr-was-crashed-by-a-car",
+          "reason": "少见的不是攻略的一篇，相机碎了他先拍了条 VLOG——能看到他对器材的感情和「什么都能做成内容」的习惯。",
+          "date": "2019-07-05"
+        },
+        {
+          "title": "我的新电脑: 2025 年 MATX 小主机",
+          "url": "https://luolei.org/pc-2025",
+          "reason": "3200 元预算、消费降级、Intel 换 AMD、白色小机箱，他买东西的思路全在这。",
+          "date": "2025-05-25"
+        }
+      ],
+      "tweets": [
+        {
+          "title": "中国联通香港 CUniq 月神卡是套餐里的 Bug 级存在",
+          "url": "https://x.com/luoleiorg/status/1993296964684071429",
+          "reason": "2019 年写香港上台攻略的人，2025 年还在第一时间挖套餐漏洞，这条转发几百次。",
+          "date": "2025-11-25T12:33:24.000Z"
+        },
+        {
+          "title": "Clash Master 随手 Vibe 的项目，不到 24 小时 400+ Star",
+          "url": "https://x.com/luoleiorg/status/2019758733983912111",
+          "reason": "他 2026 年的工作节奏：晚上做，第二天发，Star 数就是进度条。",
+          "date": "2026-02-06T13:03:02.000Z"
+        },
+        {
+          "title": "giffgaff 关门了，决定脱英润到格鲁吉亚，花费 $2 巨资",
+          "url": "https://x.com/luoleiorg/status/2082027673094873495",
+          "reason": "「花费巨资」加「手机里奇怪的卡」两个梗合体，一条推文就能看懂他在 X 上的风格。",
+          "date": "2026-07-28T08:57:34.000Z"
+        },
+        {
+          "title": "办证件的照片回执，不用去照相馆的实用技巧",
+          "url": "https://x.com/luoleiorg/status/2089212769673650216",
+          "reason": "他互动最高的推文之一不是 AI 也不是数码，而是一条办事攻略——这很能说明他的读者为什么留下来。",
+          "date": "2026-08-17T04:48:34.000Z"
+        },
+        {
+          "title": "同老婆去香港，同一个过道打卡，十一年啦",
+          "url": "https://x.com/luoleiorg/status/2055996017347334356",
+          "reason": "对应 2015 年那篇「我带女朋友第一次去香港」，十一年后同一个地方再拍一张，他的博客就是这么连起来的。",
+          "date": "2026-05-17T12:57:03.000Z"
+        },
+        {
+          "title": "面试一家 AI 公司，面试官问用过啥 AI",
+          "url": "https://x.com/luoleiorg/status/2046479394508771638",
+          "reason": "他对 AI 行业的观察经常是从一件具体的小事出发，带一点自嘲，不讲大道理。",
+          "date": "2026-04-21T06:41:24.000Z"
+        }
+      ],
+      "projects": [
+        {
+          "title": "Neko Master",
+          "url": "https://github.com/foru17/neko-master",
+          "reason": "家庭网络流量面板，需求来自自家 homelab，ClickHouse 存数据，靠 AI 辅助快速迭代拿到 1000+ Star，是他「折腾自己的网络顺便开源」的最好例子。"
+        },
+        {
+          "title": "Make X Great Again",
+          "url": "https://github.com/foru17/make-x-great-again",
+          "reason": "用 X 用烦了就自己写扩展屏蔽垃圾内容，还给 KOL 打信号分，当公益工具发布，每个版本都在 X 上汇报战果。"
+        },
+        {
+          "title": "Raycast 插件",
+          "url": "https://github.com/foru17",
+          "reason": "短链管理和 AI 书签两个插件都是他自己每天要用的工具，先迁移服务，再给自己写个顺手的入口。"
+        },
+        {
+          "title": "luoleiorg-x",
+          "url": "https://github.com/foru17/luoleiorg-x",
+          "reason": "博客本身也是他的项目：迁到 Vinext 和 Cloudflare Workers，加 AI 摘要和搜索，你现在看到的这个 AI 简介就是从这里长出来的。"
+        }
+      ]
+    },
+    "disclaimer": "本页由 AI（Claude）根据罗磊公开的博客文章、X 动态、GitHub 项目和公开履历生成，是一种阅读后的观察而非事实陈述，可能存在理解偏差或过时信息，一切以他的原文为准。"
+  }
+}

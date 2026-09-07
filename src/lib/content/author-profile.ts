@@ -5,6 +5,10 @@ export interface ProfileMeta {
   model: string;
   modelName: string;
   provider: string;
+  /** 实际调用的模型版本号（如 claude-fable-5-1 / gpt-6-astra），没有则同 model */
+  modelVersion?: string;
+  /** 生成通道：http（OpenAI 兼容 API）/ cli:claude 等（本机 agent CLI）/ local（规则模板） */
+  transport?: string;
   generatedBy: "ai" | "rule-based";
   sources: string[];
 }
@@ -33,6 +37,25 @@ export interface ProofItem {
   date?: string;
 }
 
+/** AI 叙述者的第一人称观察 */
+export interface AiNote {
+  title: string;
+  content: string;
+}
+
+/** 按阶段划分的内容时间线 */
+export interface TimelineItem {
+  period: string;
+  title: string;
+  note: string;
+}
+
+/** 换一个访客身份来看他 */
+export interface PerspectiveItem {
+  audience: string;
+  note: string;
+}
+
 export interface ProfileReport {
   hero: {
     title: string;
@@ -40,9 +63,13 @@ export interface ProfileReport {
     intro?: string;
   };
   tags?: string[];
+  aiNote?: AiNote;
   identities: IdentityCard[];
+  timeline?: TimelineItem[];
+  perspectives?: PerspectiveItem[];
   strengths: StrengthGroup[];
   styles: StyleItem[];
+  conversationStarters?: string[];
   proofs: {
     posts: ProofItem[];
     tweets: ProofItem[];
@@ -154,6 +181,42 @@ function sanitizeReport(raw: unknown): ProfileReport | null {
 
   const tags = ensureStringArray(reportInput.tags);
 
+  const aiNoteInput = (reportInput.aiNote ?? null) as Record<string, unknown> | null;
+  const aiNoteContent = aiNoteInput ? ensureString(aiNoteInput.content) : "";
+  const aiNote: AiNote | undefined = aiNoteContent
+    ? {
+        title: ensureString(aiNoteInput?.title) || "读完之后的一点观察",
+        content: aiNoteContent,
+      }
+    : undefined;
+
+  const timeline = Array.isArray(reportInput.timeline)
+    ? reportInput.timeline
+        .map((item) => {
+          const obj = (item ?? {}) as Record<string, unknown>;
+          const period = ensureString(obj.period);
+          const itemTitle = ensureString(obj.title);
+          const note = ensureString(obj.note);
+          if (!period || !itemTitle || !note) return null;
+          return { period, title: itemTitle, note };
+        })
+        .filter((item): item is TimelineItem => item !== null)
+    : [];
+
+  const perspectives = Array.isArray(reportInput.perspectives)
+    ? reportInput.perspectives
+        .map((item) => {
+          const obj = (item ?? {}) as Record<string, unknown>;
+          const audience = ensureString(obj.audience);
+          const note = ensureString(obj.note);
+          if (!audience || !note) return null;
+          return { audience, note };
+        })
+        .filter((item): item is PerspectiveItem => item !== null)
+    : [];
+
+  const conversationStarters = ensureStringArray(reportInput.conversationStarters);
+
   return {
     hero: {
       title,
@@ -161,9 +224,13 @@ function sanitizeReport(raw: unknown): ProfileReport | null {
       intro: ensureString(heroInput.intro) || undefined,
     },
     ...(tags.length > 0 ? { tags } : {}),
+    ...(aiNote ? { aiNote } : {}),
     identities,
+    ...(timeline.length > 0 ? { timeline } : {}),
+    ...(perspectives.length > 0 ? { perspectives } : {}),
     strengths,
     styles,
+    ...(conversationStarters.length > 0 ? { conversationStarters } : {}),
     proofs: {
       posts: ensureProofList(proofsInput.posts),
       tweets: ensureProofList(proofsInput.tweets),
@@ -182,11 +249,16 @@ function sanitizeMeta(raw: unknown): ProfileMeta | null {
   const model = ensureString(input.model);
   if (!lastUpdated || !model) return null;
 
+  const modelVersion = ensureString(input.modelVersion);
+  const transport = ensureString(input.transport);
+
   return {
     lastUpdated,
     model,
     modelName: ensureString(input.modelName) || model,
     provider: ensureString(input.provider) || "Unknown",
+    ...(modelVersion ? { modelVersion } : {}),
+    ...(transport ? { transport } : {}),
     generatedBy:
       ensureString(input.generatedBy) === "ai" ? "ai" : "rule-based",
     sources: ensureStringArray(input.sources),

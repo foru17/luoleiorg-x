@@ -1,16 +1,16 @@
 {
   "meta": {
-    "lastUpdated": "2026-06-18T02:06:53.066Z",
+    "lastUpdated": "2026-09-06T13:49:07.825Z",
     "source": "github-foru17/foru17",
     "owner": "foru17",
-    "fetchedAt": "2026-06-18T02:06:53.066Z"
+    "fetchedAt": "2026-09-06T13:49:07.825Z"
   },
   "profile": {
     "name": "罗磊",
     "nameEn": "罗磊",
-    "headline": "高级全栈开发工程师 / 工程效能倡导者",
+    "headline": "AI 原生全栈开发工程师",
     "location": "Shenzhen, China",
-    "bio": "💻 全栈开发工程师 / 🤖 AI 与 Vibe Coding 实践者 / 📷 摄影师 / 🎬 YouTuber / 🏃 马拉松跑者",
+    "bio": "💻 AI 原生全栈开发工程师 / 🤖 AI 社区建设者 / 📷 摄影师 / 🎬 YouTuber / 🏃 马拉松跑者",
     "social": {
       "github": "https://github.com/foru17",
       "x": "https://x.com/luoleiorg",
@@ -25,20 +25,27 @@
     }
   },
   "highlights": [
-    "资深前端 / 全栈工程师：擅长 React、Next.js、Node.js 和 Docker。",
-    "AI 与 Vibe Coding 倡导者：积极使用 AI 工具（Claude、Kimi、GPT）快速构建和发布开源产品。",
+    "AI 原生全栈开发工程师：目前全职远程工作，从事 AI Agent 系统与全栈产品的端到端研发。",
+    "资深工程背景：10+ 年经验，覆盖一线科技公司、创业团队与独立产品实践。",
+    "AI 社区参与者与建设者：AI 社区的活跃参与者与建设者。",
     "铲屎官：在深圳与 2 只猫咪 🐈 和 1 只柴犬 🐕 一起生活。",
     "内容创作者：在 [LUOLEI.ORG](https://luolei.org)、YouTube 和 Bilibili 上分享科技评测、教程和生活技巧。",
     "摄影师：视觉作品在 [Unsplash](https://unsplash.com/@luolei) 上获得 1500万+ 浏览量和 8万+ 下载。",
     "环球旅行者与户外爱好者：游历过 🇨🇳🇺🇸🇯🇵🇰🇷🇹🇭🇵🇭🇻🇳🇳🇵，PADI® 开放水域潜水员 🤿，完成 2200 公里西藏骑行之旅 🚲。",
     "马拉松跑者：已完成 10+ 场全程马拉松（个人最佳成绩：⏱️4小时28分）。",
-    "欢迎合作：目前以独立开发为主，对合适的全职机会、技术咨询及商务合作保持开放态度，欢迎通过邮件 i@luolei.org 或微信 luoleiorg 联系。"
+    "欢迎交流：欢迎聊 AI 工程、产品与社区相关话题，可通过邮件 i@luolei.org 或微信 luoleiorg 联系。"
   ],
   "experience": [
     {
+      "title": "AI 原生全栈开发工程师（全职远程）",
+      "company": "独立",
+      "period": "2026年4月 - 至今",
+      "description": "端到端构建并交付 AI Agent 系统：基于 Claude、Vercel AI SDK 与 Cloudflare Agents SDK 的 LLM 工具调用管线、自定义 Agent Skills 与沙箱化代码执行环境。；打造对话式 AI 产品体验：聊天驱动的工具调用将任务派发至沙箱 Worker，并将实时进度流式回传到界面。；跨 TypeScript（React、Vite、Node.js）与 Python（FastAPI、Pydantic）技术栈交付全栈产品，输出经 Schema 校验的结构化 LLM 结果。；使用 React Native 与 Expo 交付跨平台移动应用（后端基于 Supabase），并设计了覆盖 React Native、Flutter 与 Web 的应用内 SDK。；构建 AI 驱动的内部自动化系统——将 LLM 与企业协作平台、开发者工具集成的机器人与定时摘要管线。；使用 Docker、Ansible 与 Cloudflare Workers 运维部署基础设施。"
+    },
+    {
       "title": "独立全栈开发工程师 / 开源创作者",
       "company": "独立",
-      "period": "2024年4月 - 至今",
+      "period": "2024年4月 - 2026年3月",
       "description": "使用 React、NestJS、PostgreSQL、Prisma 和 GraphQL 架构并交付面向全球用户的 Web 应用，其中包括一款面向国际商家的成熟 Shopify SaaS 商业应用。；交付了一款已上架 Shopify 官方应用商店的生产级应用，体现了从产品实现、工程落地到正式发布的完整能力。；采用 AI 优先（AI-first）的开发工作流，快速完成复杂功能的原型、迭代与落地，同时保持代码库的可维护性。；持续构建面向家庭实验室（homelab）与开发者社区的开源网络和生产力工具，包括 `Neko Master` 与多个 Raycast 插件。"
     },
     {
@@ -74,6 +81,7 @@
   ],
   "sideProjects": [],
   "publicActivities": [
+    "AI 社区参与者与建设者：AI 社区的活跃参与者与建设者（2026年 - 至今）。",
     "2017 前端体验大会（腾讯主办）邀请演讲嘉宾。",
     "阅文集团内部技术讲师，面向同事分享高级前端实践。"
   ],
@@ -82,6 +90,12 @@
       "name": "Neko Master",
       "url": "https://github.com/foru17/neko-master",
       "description": "设计并打造优雅的开源家庭网络流量分析仪表板，集成 ClickHouse 存储，并凭借产品完成度与高效 AI 辅助迭代获得 1000+ GitHub Stars。",
+      "tags": []
+    },
+    {
+      "name": "Make X Great Again",
+      "url": "https://github.com/foru17/make-x-great-again",
+      "description": "使用 TypeScript 开发的开源浏览器扩展，通过垃圾内容屏蔽、KOL 信号评分、主页摘要与社交关系提示改善 X（Twitter）使用体验，作为公益工具发布并获得 450+ GitHub Stars。",
       "tags": []
     },
     {
@@ -98,44 +112,57 @@
     }
   ],
   "skills": {
+    "tools": [
+      "企业平台机器人（飞书开放平台）",
+      "定时数据管线",
+      "Raycast 插件开发",
+      "SaaS 产品交付"
+    ],
     "frontend": [
       "React",
       "Next.js",
+      "Vite",
       "Vinext",
       "TypeScript",
       "JavaScript",
+      "TanStack Query",
       "Vue.js",
       "HTML/CSS",
       "Hybrid App WebView",
       "快应用"
     ],
+    "___": [
+      "React Native",
+      "Expo（expo-router、推送通知、Apple 登录）",
+      "跨平台 SDK 开发（React Native / Flutter / Web）",
+      "Supabase",
+      "Zustand",
+      "PostHog 与 Sentry 集成"
+    ],
     "backend": [
       "Node.js",
       "NestJS",
+      "Python（FastAPI、Pydantic、uv）",
       "GraphQL",
       "REST API",
       "PostgreSQL",
       "MongoDB",
+      "Redis",
       "ClickHouse",
       "Prisma",
+      "Drizzle ORM",
       "Shopify 应用开发"
     ],
     "devops": [
       "Docker",
-      "Cloudflare Workers",
+      "Ansible",
+      "Dokploy",
+      "Cloudflare（Workers、KV、Durable Objects、Pages）",
       "Nginx",
       "Linux",
       "CI/CD",
       "Shell 脚本",
       "网络（家庭实验室路由、DNS）"
-    ],
-    "tools": [
-      "AI 辅助开发",
-      "Vibe Coding",
-      "提示词工程",
-      "大语言模型集成",
-      "SaaS 产品交付",
-      "Raycast 插件开发"
     ],
     "design": [
       "UI/UX 直觉",

@@ -1,31 +1,49 @@
 {
-  "defaultModel": "deepseek-v4-pro",
+  "defaultModel": "claude-fable-5.1",
   "models": [
     {
-      "id": "gpt-5.5",
-      "name": "GPT-5.5",
-      "provider": "OpenAI",
-      "providerSite": "https://chatgpt.com/",
-      "icon": "openai",
-      "generatedAt": "2026-06-18T02:23:22.405Z",
-      "generatedBy": "rule-based"
-    },
-    {
-      "id": "minimax-latest",
-      "name": "MiniMax Latest",
-      "provider": "MiniMax",
-      "providerSite": "https://www.minimaxi.com/",
-      "icon": "minimax",
-      "generatedAt": "2026-06-18T02:20:14.188Z",
+      "id": "claude-fable-5.1",
+      "name": "Claude Fable 5.1",
+      "provider": "Anthropic",
+      "providerSite": "https://claude.ai/",
+      "icon": "anthropic",
+      "generatedAt": "2026-09-07T04:29:47.923Z",
       "generatedBy": "ai"
     },
     {
-      "id": "glm-5.1",
-      "name": "GLM 5.1",
-      "provider": "Zhipu",
-      "providerSite": "https://chat.z.ai/",
-      "icon": "zhipu",
-      "generatedAt": "2026-06-18T02:07:43.735Z",
+      "id": "gpt-6",
+      "name": "GPT-6",
+      "provider": "OpenAI",
+      "providerSite": "https://chatgpt.com/",
+      "icon": "openai",
+      "generatedAt": "2026-09-07T04:29:10.095Z",
+      "generatedBy": "ai"
+    },
+    {
+      "id": "grok-4.6",
+      "name": "Grok 4.6",
+      "provider": "xAI",
+      "providerSite": "https://grok.com/",
+      "icon": "grok",
+      "generatedAt": "2026-09-07T04:32:07.056Z",
+      "generatedBy": "ai"
+    },
+    {
+      "id": "kimi-k3",
+      "name": "Kimi K3",
+      "provider": "Moonshot",
+      "providerSite": "https://www.kimi.com/",
+      "icon": "moonshot",
+      "generatedAt": "2026-09-07T04:30:30.692Z",
+      "generatedBy": "ai"
+    },
+    {
+      "id": "gemini-3-flash",
+      "name": "Gemini 3 Flash",
+      "provider": "Google",
+      "providerSite": "https://gemini.google.com/",
+      "icon": "gemini",
+      "generatedAt": "2026-09-07T04:27:37.298Z",
       "generatedBy": "ai"
     },
     {
@@ -34,16 +52,25 @@
       "provider": "DeepSeek",
       "providerSite": "https://www.deepseek.com/",
       "icon": "deepseek",
-      "generatedAt": "2026-06-18T02:07:40.494Z",
+      "generatedAt": "2026-09-07T04:30:12.415Z",
       "generatedBy": "ai"
     },
     {
-      "id": "kimi-k2.6",
-      "name": "Kimi K2.6",
-      "provider": "Moonshot",
-      "providerSite": "https://www.kimi.com/",
-      "icon": "kimi",
-      "generatedAt": "2026-06-18T02:09:18.247Z",
+      "id": "glm-5.2",
+      "name": "GLM 5.2",
+      "provider": "Zhipu",
+      "providerSite": "https://chat.z.ai/",
+      "icon": "zhipu",
+      "generatedAt": "2026-09-06T23:54:15.042Z",
+      "generatedBy": "ai"
+    },
+    {
+      "id": "minimax-latest",
+      "name": "MiniMax Latest",
+      "provider": "MiniMax",
+      "providerSite": "https://www.minimaxi.com/",
+      "icon": "minimax",
+      "generatedAt": "2026-09-07T04:34:30.707Z",
       "generatedBy": "ai"
     }
   ]

@@ -147,7 +147,7 @@ export function buildLlmsFullTxt(): string {
   lines.push(`> ${siteConfig.description}`);
   lines.push("");
   lines.push(
-    `本文件包含 ${siteConfig.siteUrl} 上所有公开发布的文章列表，每篇带 AI 生成的摘要，按发布时间倒序排列。摘要由作者使用 GPT-5 / Gemini 系列模型基于原文生成，可作为检索与引用入口；想获取全文可访问对应 URL 或 .md 路由。`,
+    `本文件包含 ${siteConfig.siteUrl} 上所有公开发布的文章列表，每篇带 AI 生成的摘要，按发布时间倒序排列。摘要由作者使用大语言模型（GPT / Gemini 等）基于原文生成，可作为检索与引用入口；想获取全文可访问对应 URL 或 .md 路由。`,
   );
   lines.push("");
   lines.push(`总文章数：${posts.length} 篇`);

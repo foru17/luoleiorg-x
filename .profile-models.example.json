@@ -1,50 +1,70 @@
 {
   "$schema": "profile-models-config",
-  "$comment": "多模型 AI Profile 配置文件 — 复制此文件为 .profile-models.json 并填入真实 API Key；不要提交 .profile-models.json",
+  "$comment": "多模型 AI Profile 配置文件 — 复制此文件为 .profile-models.json 并填入真实 API Key；不要提交 .profile-models.json。transport=cli 的条目走本机已登录的 agent CLI（claude / codex / grok / kimi），不需要 apiKey。",
   "models": [
     {
-      "id": "gpt-5.5",
-      "name": "GPT-5.5",
+      "id": "claude-fable-5.1",
+      "name": "Claude Fable 5.1",
+      "provider": "Anthropic",
+      "providerSite": "https://claude.ai/",
+      "icon": "anthropic",
+      "transport": "cli",
+      "cli": "claude",
+      "cliModel": "claude-fable-5-1",
+      "timeoutMs": 1500000,
+      "enabled": true
+    },
+    {
+      "id": "gpt-6",
+      "name": "GPT-6",
       "provider": "OpenAI",
       "providerSite": "https://chatgpt.com/",
       "icon": "openai",
-      "baseUrl": "https://api.ttttt.ai/v1",
-      "apiKey": "YOUR_GPT_5_5_API_KEY",
-      "maxTokens": 2048,
-      "temperature": 0,
-      "stream": false,
+      "transport": "cli",
+      "cli": "codex",
+      "cliModel": "gpt-6-astra",
+      "cliOptions": {
+        "reasoningEffort": "high"
+      },
+      "timeoutMs": 1500000,
       "enabled": true
     },
     {
-      "id": "minimax-latest",
-      "name": "MiniMax Latest",
-      "provider": "MiniMax",
-      "providerSite": "https://www.minimaxi.com/",
-      "icon": "minimax",
-      "baseUrl": "https://ark.cn-beijing.volces.com/api/coding/v3",
-      "apiKey": "YOUR_ARK_API_KEY",
-      "headers": {
-        "Cache-Control": "no-cache",
-        "User-Agent": "claude-code/2.1.37"
-      },
-      "temperature": 1,
-      "stream": false,
+      "id": "grok-4.6",
+      "name": "Grok 4.6",
+      "provider": "xAI",
+      "providerSite": "https://grok.com/",
+      "icon": "grok",
+      "transport": "cli",
+      "cli": "grok",
+      "cliModel": "grok-4.6",
+      "timeoutMs": 1500000,
       "enabled": true
     },
     {
-      "id": "glm-5.1",
-      "name": "GLM 5.1",
-      "provider": "Zhipu",
-      "providerSite": "https://chat.z.ai/",
-      "icon": "zhipu",
-      "baseUrl": "https://ark.cn-beijing.volces.com/api/coding/v3",
-      "apiKey": "YOUR_ARK_API_KEY",
-      "headers": {
-        "Cache-Control": "no-cache",
-        "User-Agent": "claude-code/2.1.37"
-      },
-      "temperature": 1,
-      "stream": false,
+      "id": "kimi-k3",
+      "name": "Kimi K3",
+      "provider": "Moonshot",
+      "providerSite": "https://www.kimi.com/",
+      "icon": "moonshot",
+      "transport": "cli",
+      "cli": "kimi",
+      "cliModel": "kimi-code/k3",
+      "timeoutMs": 1500000,
+      "enabled": true
+    },
+    {
+      "id": "gemini-3-flash",
+      "name": "Gemini 3 Flash",
+      "provider": "Google",
+      "providerSite": "https://gemini.google.com/",
+      "icon": "gemini",
+      "baseUrl": "https://octopus.is26.com/v1",
+      "apiKey": "YOUR_API_KEY",
+      "apiModel": "gemini",
+      "maxTokens": 16384,
+      "temperature": 0.7,
+      "stream": true,
       "enabled": true
     },
     {
@@ -54,9 +74,8 @@
       "providerSite": "https://www.deepseek.com/",
       "icon": "deepseek",
       "baseUrl": "https://api.deepseek.com",
-      "apiKey": "YOUR_DEEPSEEK_API_KEY",
-      "maxTokens": 8192,
-      "temperature": null,
+      "apiKey": "YOUR_API_KEY",
+      "maxTokens": 16384,
       "stream": false,
       "extraBody": {
         "thinking": {
@@ -64,6 +83,34 @@
         },
         "reasoning_effort": "high"
       },
+      "enabled": true,
+      "temperature": null
+    },
+    {
+      "id": "glm-5.2",
+      "name": "GLM 5.2",
+      "provider": "Zhipu",
+      "providerSite": "https://chat.z.ai/",
+      "icon": "zhipu",
+      "baseUrl": "https://ark.cn-beijing.volces.com/api/coding/v3",
+      "apiKey": "YOUR_API_KEY",
+      "temperature": 1,
+      "stream": false,
+      "enabled": true,
+      "maxTokens": 16384,
+      "apiModel": "glm-5-2-260617"
+    },
+    {
+      "id": "minimax-latest",
+      "name": "MiniMax Latest",
+      "provider": "MiniMax",
+      "providerSite": "https://www.minimaxi.com/",
+      "icon": "minimax",
+      "baseUrl": "https://ark.cn-beijing.volces.com/api/coding/v3",
+      "apiKey": "YOUR_API_KEY",
+      "maxTokens": 16384,
+      "temperature": 1,
+      "stream": true,
       "enabled": true
     },
     {
@@ -73,14 +120,42 @@
       "providerSite": "https://www.kimi.com/",
       "icon": "kimi",
       "baseUrl": "https://ark.cn-beijing.volces.com/api/coding/v3",
-      "apiKey": "YOUR_ARK_API_KEY",
-      "headers": {
-        "Cache-Control": "no-cache",
-        "User-Agent": "claude-code/2.1.37"
-      },
+      "apiKey": "YOUR_API_KEY",
       "temperature": 1,
       "stream": false,
-      "enabled": true
+      "enabled": false,
+      "$comment": "与 GPT-6 / Kimi K3 重复，2026-09-07 停用",
+      "maxTokens": 16384
+    },
+    {
+      "id": "gpt-5.5",
+      "name": "GPT-5.5",
+      "provider": "OpenAI",
+      "providerSite": "https://chatgpt.com/",
+      "icon": "openai",
+      "baseUrl": "https://octopus.is26.com/v1",
+      "apiKey": "YOUR_API_KEY",
+      "apiModel": "gpt-5.5",
+      "maxTokens": 16384,
+      "temperature": 0.7,
+      "stream": true,
+      "enabled": false,
+      "$comment": "与 GPT-6 / Kimi K3 重复，2026-09-07 停用"
+    },
+    {
+      "id": "qwen3.7-plus",
+      "name": "Qwen 3.7 Plus",
+      "provider": "Alibaba",
+      "providerSite": "https://chat.qwen.ai/",
+      "icon": "qwen",
+      "baseUrl": "https://octopus.is26.com/v1",
+      "apiKey": "YOUR_API_KEY",
+      "apiModel": "qwen3.7-plus",
+      "maxTokens": 16384,
+      "temperature": 0.7,
+      "stream": true,
+      "enabled": false,
+      "$comment": "octopus 上游 2026-09-06 全部 524，恢复后 enabled 改 true"
     }
   ]
 }
