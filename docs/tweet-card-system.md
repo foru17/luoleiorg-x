@@ -2,13 +2,13 @@
 
 ## 架构设计
 
-为了解决 Twitter API 按调用量收费的问题，采用**构建时批量获取 + 本地 JSON 缓存 + 零运行时 API 调用**的架构。
+为了解决 Twitter API 按调用量收费的问题，采用**手动批量获取 + 本地 JSON 缓存 + 零运行时 API 调用**的架构。
 
 ### 工作流程
 
 ```
 ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│  Markdown 文章   │────>│  构建时获取推文  │────>│  JSON 缓存文件  │
+│  Markdown 文章   │────>│  手动获取推文    │────>│  JSON 缓存文件  │
 │  (含 tweetId)   │     │  (一次性调用)   │     │  (data/tweets) │
 └─────────────────┘     └─────────────────┘     └─────────────────┘
                                                         │
@@ -44,23 +44,9 @@
 
 ### 3. 更新推文缓存
 
-```bash
-# 设置环境变量（临时）
-export TWITTER_BEARER_TOKEN="AAAAAAAAAAAAAAAAAAAAA..."
+将 `TWITTER_BEARER_TOKEN` 存在项目根目录的 `.env`，获取脚本会自动加载。禁止把密钥写入 `package.json`、提交到仓库或输出到日志。
 
-# 运行获取脚本
-pnpm fetch:tweets
-```
-
-或者在 package.json 中配置脚本后：
-
-```json
-{
-  "scripts": {
-    "fetch:tweets": "TWITTER_BEARER_TOKEN=your_token node scripts/fetch-tweets.mjs"
-  }
-}
-```
+`pnpm fetch:tweets` 会调用付费 API。每次刷新前先核对预算、剩余额度和请求次数上限。常规构建只使用缓存。
 
 ### 4. 缓存文件说明
 
@@ -95,34 +81,13 @@ pnpm fetch:tweets
 ### 批量获取
 
 - Twitter API 支持单次请求最多 **100** 个推文 ID
-- 脚本会自动分批处理，11 条推文只需 **1 次** API 调用
-- 即使 200 条推文也只需 **2 次** API 调用
+- 脚本按去重后的推文 ID 分批，每批请求一次。按实际批次数和当前套餐核算费用。
 
-### 成本控制
+## 更新时机
 
-| 推文数量 | API 调用次数 | 估算成本 (Basic Plan) |
-|---------|------------|---------------------|
-| 11 条   | 1 次        | ~$0.01             |
-| 100 条  | 1 次        | ~$0.01             |
-| 500 条  | 5 次        | ~$0.05             |
+新增推文或需要更新互动数据时，确认费用后手动刷新。可按月或按季度检查数据是否过期。
 
-> Twitter API Basic Plan 每月 10,000 次读取，对于博客场景完全够用。
-
-## 自动更新策略
-
-建议在以下时机更新缓存：
-
-1. **发布新文章** 时：运行 `pnpm fetch:tweets`
-2. **定期更新**（可选）：每月/每季度更新一次以获取最新互动数据
-3. **CI/CD 集成**：在构建前自动更新
-
-```yaml
-# 示例: GitHub Actions
-- name: Fetch Tweet Data
-  run: pnpm fetch:tweets
-  env:
-    TWITTER_BEARER_TOKEN: ${{ secrets.TWITTER_BEARER_TOKEN }}
-```
+如需通过 CI 刷新，须先确认计费并限制调用次数。`TWITTER_BEARER_TOKEN` 存入 GitHub Actions Secrets，通过同名环境变量注入。
 
 ## 降级处理
 
@@ -140,8 +105,8 @@ pnpm fetch:tweets
 | 特性 | 旧版本 (手动) | 新版本 (API + 缓存) |
 |------|--------------|-------------------|
 | 需要填写 | 所有字段 | 仅 tweetId |
-| 数据准确性 | 静态，可能过期 | 动态，构建时更新 |
-| API 调用 | 每页浏览都调用 | 仅构建时调用 |
+| 数据准确性 | 静态，可能过期 | 手动刷新缓存时更新 |
+| API 调用 | 每页浏览都调用 | 仅刷新缓存时调用 |
 | 加载速度 | 依赖 Twitter API | 本地 JSON，即时加载 |
 | 成本 | 可能有隐藏费用 | 可控，批量获取 |
 
@@ -159,10 +124,7 @@ pnpm fetch:tweets
 ❌ 错误: 请设置 TWITTER_BEARER_TOKEN 环境变量
 ```
 
-确保环境变量已正确设置：
-```bash
-echo $TWITTER_BEARER_TOKEN  # 应该输出你的 token
-```
+检查本地 `.env` 或 CI 的环境变量是否已配置，切勿打印密钥值。
 
 ### 推文获取失败
 

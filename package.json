@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "^22.13.0 || >=24"
+  },
   "scripts": {
     "dev": "pnpm search:index && node scripts/dev-port.mjs",
     "build": "pnpm search:index && pnpm privacy:check && vinext build",
@@ -13,9 +16,11 @@
     "deploy:vinext": "pnpm exec vinext deploy",
     "deploy:vinext:dry": "pnpm exec vinext deploy --dry-run",
     "deploy:vinext:preview": "pnpm exec vinext deploy --preview",
+    "check": "bash scripts/check.sh",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "eval:chat": "node scripts/eval-ai-chat.mjs",
+    "test": "node --test --experimental-strip-types \"src/lib/**/__tests__/*.test.ts\"",
     "test:chat-prompt": "node --test --experimental-strip-types --experimental-specifier-resolution=node src/lib/chat-prompts/__tests__/prompt-v2.test.ts",
     "test:ai-search": "node --test --experimental-strip-types --experimental-specifier-resolution=node src/lib/ai/__tests__/search-query.test.ts",
     "sync:content": "node scripts/sync-content.mjs",

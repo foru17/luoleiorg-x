@@ -9,7 +9,7 @@
 | 文档 | 说明 | 状态 |
 |------|------|------|
 | [../AGENTS.md](../AGENTS.md) | AI Agent 工作规范 | ✅ 活跃 |
-| [./TWEET_CARD_USAGE.md](./TWEET_CARD_USAGE.md) | TweetCard 系统使用指南 | ✅ 活跃 |
+| [./tweet-card-system.md](./tweet-card-system.md) | TweetCard 系统使用指南 | ✅ 活跃 |
 | [./about-page-ai-profile-prd.md](./about-page-ai-profile-prd.md) | About 页面 AI 第三方画像需求文档 | 🧪 评审中 |
 | [./navigation-transition-optimization.md](./navigation-transition-optimization.md) | 导航过渡与统计链路优化说明 | ✅ 已完成 |
 | [./chat-prompt-v2-refactor.md](./chat-prompt-v2-refactor.md) | 首页 AI 分身 Prompt v2 分层重构说明 | ✅ 已完成 |
@@ -23,20 +23,6 @@
 | [./open-source-roadmap.md](./open-source-roadmap.md) | 开源博客框架改造规划（完整 code review + 路线图） | 🧪 新增 |
 | [./code-review-2026-09.md](./code-review-2026-09.md) | 2026-09 博客体系 Code Review（P0/P1/P2 + 过期数据清单） | 🧪 新增 |
 | [./about-profile-v5.md](./about-profile-v5.md) | About 页 AI 画像 v5：AI 叙述者提示词、本机 CLI 生成通道、新字段 | ✅ 活跃 |
-
-### 开发指南
-
-| 文档 | 说明 | 状态 |
-|------|------|------|
-| [./setup.md](./setup.md) | 项目初始化和环境配置 | 📝 待创建 |
-| [./deployment.md](./deployment.md) | 部署流程和注意事项 | 📝 待创建 |
-
-### 任务追踪
-
-| 文档 | 说明 | 状态 |
-|------|------|------|
-| [./tasks/favicon-pwa.md](./tasks/favicon-pwa.md) | Favicon 修复和 PWA 支持 | ✅ 已完成 |
-| [./tasks/tweet-card-optimization.md](./tasks/tweet-card-optimization.md) | TweetCard 系统重构 | ✅ 已完成 |
 
 ## 📝 文档规范
 

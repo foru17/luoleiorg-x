@@ -59,6 +59,7 @@ next-env.d.ts
 
 # IDE / tools
 .specstory/
+/.claude/settings.local.json
 
 # wrangler
 .wrangler/
