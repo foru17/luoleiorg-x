@@ -8,16 +8,14 @@
 
 > 运行在 Cloudflare 边缘节点，基于 **React 19 + Vinext** 构建的开源独立博客。
 
-[English](./README_EN.md) | 简体中文
-
-基于 Cloudflare [Vinext](https://github.com/cloudflare/vinext)（Vite 构建体系下的 Next.js App Router 兼容层）开发。SSR 渲染、API 请求、图片优化全部托管在 Cloudflare Workers 全球边缘网络。
+基于 Cloudflare [Vinext](https://github.com/cloudflare/vinext)（Vite 构建体系下的 Next.js App Router 兼容层）开发。SSR 渲染、API 请求、图片分发全部托管在 Cloudflare Workers 全球边缘网络。
 
 ## 核心特性
 
 - **边缘部署** — 基于 Cloudflare Workers，全球 Serverless，无 Node.js 容器依赖
 - **服务端组件** — React Server Components + 构建期 Markdown 预编译（`import.meta.glob`）
 - **边缘缓存** — Cloudflare KV 分布式缓存，高频 API 请求由缓存拦截
-- **图片优化** — Cloudflare Images API 自适应 WebP + 边缘裁剪
+- **图片分发** — `/_vinext/image` 从静态资源读取原图并设置缓存头
 - **AI 对话** — 首页内置博主 AI 分身，基于 OpenAI 兼容 API 流式对话
 - **全文搜索** — Pagefind 本地搜索 + API 在线兜底
 - **内容流水线** — AI 自动生成摘要/SEO、推文抓取、图片尺寸预取
@@ -64,7 +62,7 @@ export const siteConfig = {
 │   │   └── chat-prompts/   # AI 对话 Prompt 模板
 │   └── styles/             # Tailwind 设计 Tokens
 ├── packages/search-core/   # Monorepo 搜索模块
-├── wrangler.jsonc          # Cloudflare Workers 配置
+├── wrangler.example.jsonc  # Cloudflare Workers 配置模板
 └── .env.example            # 环境变量模板
 ```
 
@@ -72,7 +70,7 @@ export const siteConfig = {
 
 ### 环境要求
 
-- Node.js >= 18
+- Node.js 22.13+（22.x）或 24 及以上
 - pnpm
 
 ### 安装与开发
@@ -329,4 +327,4 @@ pnpm ai:profile -- --no-ai  # 规则模板
 
 ## License
 
-[MIT](LICENSE)
+MIT

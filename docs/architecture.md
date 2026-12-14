@@ -25,7 +25,6 @@ graph TD
         end
 
         Assets[(CF Assets<br/>JS/CSS/字体)]:::storage
-        ImageBinding[CF Images Binding<br/>图片动态优化]:::edge
         KV[(Cloudflare KV<br/>全局边缘缓存)]:::storage
     end
 
@@ -36,7 +35,7 @@ graph TD
     
     %% Router Dispatch
     Router -->|静态资源| Assets
-    Router -->|/_vinext/image| ImageBinding
+    Router -->|/_vinext/image| Assets
     Router -->|页面与 API 请求| RSC
     Router -->|页面与 API 请求| API
     
@@ -56,7 +55,7 @@ graph TD
 ## 数据与请求流向 (Data Flow)
 
 1. **静态资源请求**: 请求 `/.js`、`/.css` 等静态资源会由 Worker 拦截并直接交由 `Cloudflare Assets` 响应，极速返回。
-2. **图片请求**: 访问 `/_vinext/image` 时，Worker 会触发 `Cloudflare Images Binding` 进行实时的图片裁剪和优化。
+2. **图片请求**: 访问 `/_vinext/image` 时，Worker 从 `env.ASSETS` 取回原图，设置长期缓存头后原样返回。
 3. **页面 SSR (React Server Components)**: 
    - 用户访问文章内页时，触发 `Vinext` 的 Server Component 渲染。
    - 文章的 Markdown 依靠 Vite 编译时的 `import.meta.glob` 以字符串形式硬编码打包在 Worker 代码中，省去了耗时的 FS I/O。
